@@ -1,5 +1,5 @@
 {
-  "homepage": "https://ritikasingh3287.github.io/sweet-slider.git",
+  "homepage": "https://github.com/ritikasingh3287/sweet-slider",
   "name": "sweet-slider",
   "private": true,
   "version": "0.0.0",
@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "framer-motion": "^12.33.0",

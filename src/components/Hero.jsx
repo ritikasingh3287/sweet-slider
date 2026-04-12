@@ -5,9 +5,9 @@ import "./Hero.css";
 const cakes = [
     { 
       name: "Strawberry", 
-      img: "/images/strawberry.png",
-      leftImg: "/images/strawberry1.png",
-      rightImg: "/images/strawberry2.png",
+      img: import.meta.env.BASE_URL + "/images/strawberry.png",
+      leftImg: import.meta.env.BASE_URL + "/images/strawberry1.png",
+      rightImg: import.meta.env.BASE_URL + "/images/strawberry2.png",
       leftStyle: { width: "480px", height: "350px", top: "-30px", left: "-120px", rotate: -15 },
       rightStyle: { width: "440px", height: "320px", top: "10px", right: "-100px", rotate: 12 },
       title: "Fresh Strawberry Cake",
@@ -16,9 +16,9 @@ const cakes = [
     },
     { 
       name: "Lemon", 
-      img: "/images/lemon.png",
-      leftImg: "/images/lemon1.png",
-      rightImg: "/images/lemon2.png",
+      img: import.meta.env.BASE_URL + "/images/lemon.png",
+      leftImg: import.meta.env.BASE_URL + "/images/lemon1.png",
+      rightImg: import.meta.env.BASE_URL + "/images/lemon2.png",
       title: "Zesty Lemon Cake",
       leftStyle: { width: "580px", height: "350px", top: "10px", left: "-120px", rotate: -15 },
       rightStyle: { width: "580px", height: "320px", top: "10px", right: "-100px", rotate: -120 },
@@ -27,9 +27,9 @@ const cakes = [
     },
     { 
       name: "Carrot", 
-      img: "/images/carrot.png",
-      leftImg: "/images/carrot1.png",
-      rightImg: "/images/carrot2.png",
+      img: import.meta.env.BASE_URL + "/images/carrot.png",
+      leftImg: import.meta.env.BASE_URL + "/images/carrot1.png",
+      rightImg: import.meta.env.BASE_URL + "/images/carrot2.png",
       title: "Classic Carrot Cake",
       leftStyle: { width: "300px", height: "350px", top: "10px", left: "-70px", rotate: -15 },
       rightStyle: { width: "300px", height: "320px", top: "20px", right: "-70px", rotate: 12 },
@@ -38,9 +38,9 @@ const cakes = [
     },
     { 
       name: "Raspberry", 
-      img: "/images/raspberry.png",
-      leftImg: "/images/raspberry1.png",
-      rightImg: "/images/raspberry2.png",
+      img: import.meta.env.BASE_URL + "/images/raspberry.png",
+      leftImg: import.meta.env.BASE_URL + "/images/raspberry1.png",
+      rightImg: import.meta.env.BASE_URL + "/images/raspberry2.png",
       title: "Raspberry Bliss Cake",
       leftStyle: { width: "350px", height: "420px", top: "-10px", left: "-20px", rotate: -15 },
       rightStyle: { width: "350px", height: "420px", top: "20px", right: "-70px", rotate: 12 },
@@ -49,9 +49,9 @@ const cakes = [
     },
     { 
       name: "Cocoa", 
-      img: "/images/chocolate.png",
-      leftImg: "/images/chocolate1.png",
-      rightImg: "/images/chocolate2.png",
+      img: import.meta.env.BASE_URL + "/images/chocolate.png",
+      leftImg: import.meta.env.BASE_URL + "/images/chocolate1.png",
+      rightImg: import.meta.env.BASE_URL + "/images/chocolate2.png",
       title: "Rich Cocoa Cake",
       leftStyle: { width: "300px", height: "300px", top: "20px", left: "-20px", rotate: -15 },
       rightStyle: { width: "300px", height: "300px", top: "20px", right: "-70px", rotate: 12 },
@@ -60,9 +60,9 @@ const cakes = [
     },
     { 
       name: "Pista Rose", 
-      img: "/images/pista.png",
-      leftImg: "/images/pista1.png",
-      rightImg: "/images/pista2.png",
+      img: import.meta.env.BASE_URL + "/images/pista.png",
+      leftImg: import.meta.env.BASE_URL + "/images/pista1.png",
+      rightImg: import.meta.env.BASE_URL + "/images/pista2.png",
       title: "Pistachio Rose Cake",
       leftStyle: { width: "350px", height: "400px", top: "20px", left: "-60px", rotate: -30 },
       rightStyle: { width: "350px", height: "400px", top: "20px", right: "-60px", rotate: 12 },
@@ -71,23 +71,20 @@ const cakes = [
     },
     { 
       name: "Black Currant", 
-      img: "/images/black.png",
-      leftImg: "/images/black1.png",
-      rightImg: "/images/black2.png",
+      img: import.meta.env.BASE_URL + "/images/black.png",
+      leftImg: import.meta.env.BASE_URL + "/images/black1.png",
+      rightImg: import.meta.env.BASE_URL + "/images/black2.png",
       title: "Black Currant Cake",
       leftStyle: { width: "300px", height: "400px", top: "20px", left: "-20px", rotate: -30 },
       rightStyle: { width: "300px", height: "400px", top: "20px", right: "-20px", rotate: 12 },
       description: "Juicy black currants with smooth cream layers. A burst of fruity richness that brings a touch of sophistication to the classic sponge.",
       background: "radial-gradient(circle at center, #351C27 0%, #1f0f15 60%, #000 100%)"
     },
-  ];
-  
-  
-  
+];
+
 const Hero = () => {
   const steps = 7; 
- 
-    const stepRad = Math.PI / steps;      
+  const stepRad = Math.PI / steps;      
 
   const [stepIndex, setStepIndex] = useState(0);
   const [rotation, setRotation]   = useState(0);
@@ -111,73 +108,51 @@ const Hero = () => {
   };
 
   return (
-    <div 
- className="hero"
-  >
-       <motion.div
-    className="hero-bg"
-    animate={{ background: cakes[activeIndex].background }}
-    transition={{ duration: 1, ease: "easeInOut" }}
-  />
-<motion.img
-  key={cakes[activeIndex].leftImg}
-  src={cakes[activeIndex].leftImg}
-  alt=""
-  className="left-side"
-  style={{
-    position: "absolute",
-    left: cakes[activeIndex].leftStyle.left,
-    width: cakes[activeIndex].leftStyle.width,
-    height: cakes[activeIndex].leftStyle.height,
-    rotate: cakes[activeIndex].leftStyle.rotate,
-  }}
-  initial={{ top: "-200px", opacity: 0 }}
-  animate={{ top: cakes[activeIndex].leftStyle.top, opacity: 0.5 }}
-  exit={{ top: "-200px", opacity: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
-/>
+    <div className="hero">
+      <motion.div
+        className="hero-bg"
+        animate={{ background: cakes[activeIndex].background }}
+        transition={{ duration: 1, ease: "easeInOut" }}
+      />
 
-<motion.img
-  key={cakes[activeIndex].rightImg}
-  src={cakes[activeIndex].rightImg}
-  alt=""
-  className="right-side"
-  style={{
-    position: "absolute",
-    right: cakes[activeIndex].rightStyle.right,
-    width: cakes[activeIndex].rightStyle.width,
-    height: cakes[activeIndex].rightStyle.height,
-    rotate: cakes[activeIndex].rightStyle.rotate,
-  }}
-  initial={{ top: "-200px", opacity: 0 }}
-  animate={{ top: cakes[activeIndex].rightStyle.top, opacity: 0.5 }}
-  exit={{ top: "-200px", opacity: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-/>
+      <motion.img
+        key={cakes[activeIndex].leftImg}
+        src={cakes[activeIndex].leftImg}
+        alt=""
+        className="left-side"
+        style={{
+          position: "absolute",
+          left: cakes[activeIndex].leftStyle.left,
+          width: cakes[activeIndex].leftStyle.width,
+          height: cakes[activeIndex].leftStyle.height,
+          rotate: cakes[activeIndex].leftStyle.rotate,
+        }}
+        initial={{ top: "-200px", opacity: 0 }}
+        animate={{ top: cakes[activeIndex].leftStyle.top, opacity: 0.5 }}
+        transition={{ duration: 0.6 }}
+      />
 
-
-
+      <motion.img
+        key={cakes[activeIndex].rightImg}
+        src={cakes[activeIndex].rightImg}
+        alt=""
+        className="right-side"
+        style={{
+          position: "absolute",
+          right: cakes[activeIndex].rightStyle.right,
+          width: cakes[activeIndex].rightStyle.width,
+          height: cakes[activeIndex].rightStyle.height,
+          rotate: cakes[activeIndex].rightStyle.rotate,
+        }}
+        initial={{ top: "-200px", opacity: 0 }}
+        animate={{ top: cakes[activeIndex].rightStyle.top, opacity: 0.5 }}
+        transition={{ duration: 0.6 }}
+      />
 
       <div className="hero-content">
         <div className="hero-text">
-          <motion.h1
-            key={cakes[activeIndex].title}
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.4 }}
-          >
-            {cakes[activeIndex].title}
-          </motion.h1>
-          <motion.p
-            key={cakes[activeIndex].description}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            {cakes[activeIndex].description}
-          </motion.p>
+          <h1>{cakes[activeIndex].title}</h1>
+          <p>{cakes[activeIndex].description}</p>
         </div>
 
         <div className="circular-slider">
@@ -186,7 +161,6 @@ const Hero = () => {
               <motion.div
                 className="center-image"
                 animate={{ rotate: rotation }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
               >
                 <img
                   src={cakes[activeIndex].img}
@@ -203,27 +177,10 @@ const Hero = () => {
             />
           </div>
 
-          <div className="circle-text">
-            <svg viewBox="0 0 1100 1200" width="100%" height="100%">
-              <defs>
-                <path
-                  id="circlePath"
-                  d="M600,600 m-550,0 a500,500 0 1,1 1000,0 a500,500 0 1,1 -1000,0"
-                />
-              </defs>
-              <text fill="white" fontSize="24" letterSpacing="8">
-                <textPath href="#circlePath" startOffset="50%">
-                  {cakes.map((cake) => ` • ${cake.name.toUpperCase()} `).join("")}
-                </textPath>
-              </text>
-            </svg>
-          </div>
-
-          <button className="arrow left"  onClick={() => move('left')}>←</button>
-          <button className="arrow right"  onClick={() => move('right')} >→</button>
+             <button className="arrow left" onClick={() => move('right')}>←</button>
+             <button className="arrow right" onClick={() => move('left')}>→</button>
         </div>
       </div>
-      
     </div>
   );
 };
